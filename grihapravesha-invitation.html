@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>గృహప్రవేశ ఆహ్వాన పత్రిక</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&family=Suranna&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --royal-red: #800000;
+            --olive-green: #4A5D33;
+            --gold: #D4AF37;
+            --cream: #FFFDD0;
+            --marigold: #FFA500;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Mandali', sans-serif;
+            background-color: var(--royal-red);
+            background-image: radial-gradient(#a30000 15%, transparent 16%),
+                              radial-gradient(#a30000 15%, transparent 16%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+            color: #333;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .reel-container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--royal-red);
+            position: relative;
+            box-shadow: 0 0 35px rgba(0,0,0,0.8);
+            border-left: 3px solid var(--gold);
+            border-right: 3px solid var(--gold);
+        }
+
+        .garland {
+            position: absolute;
+            top: 0;
+            width: 30px;
+            height: 100%;
+            background-image: radial-gradient(circle, var(--marigold) 40%, var(--gold) 70%, transparent 80%);
+            background-size: 24px 24px;
+            background-repeat: repeat-y;
+            z-index: 10;
+        }
+        .garland-left { left: 8px; }
+        .garland-right { right: 8px; }
+
+        .petal {
+            position: fixed;
+            top: -10px;
+            font-size: 20px;
+            color: #FF69B4;
+            user-select: none;
+            z-index: 100;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+
+        .reel-card {
+            min-height: 100vh;
+            padding: 40px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.9s ease-in-out;
+        }
+
+        .reel-card.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .inner-board {
+            background-color: var(--olive-green);
+            border: 2px solid var(--gold);
+            border-radius: 200px 200px 20px 20px;
+            padding: 35px 20px 25px;
+            width: 100%;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.5), 0 10px 20px rgba(0,0,0,0.4);
+            position: relative;
+            color: var(--cream);
+        }
+
+        .house-img {
+            width: 130px;
+            height: auto;
+            margin: 10px 0;
+            filter: drop-shadow(0px 6px 10px rgba(0,0,0,0.4));
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .god-shloka {
+            font-size: 18px;
+            color: var(--gold);
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        .main-title {
+            font-family: 'Suranna', serif;
+            font-size: 32px;
+            color: #FFF;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .host-names {
+            font-size: 26px;
+            color: var(--gold);
+            font-weight: bold;
+            font-family: 'Suranna', serif;
+            margin-top: 5px;
+        }
+
+        .special-box {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 15px;
+        }
+
+        .children-names {
+            font-size: 20px;
+            color: #FFF;
+            font-weight: bold;
+        }
+
+        .time-badge {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px dashed var(--gold);
+            padding: 12px;
+            border-radius: 10px;
+            margin: 10px 0;
+            width: 100%;
+        }
+
+        .time-badge h3 {
+            color: var(--gold);
+            font-size: 18px;
+        }
+
+        .time-badge p {
+            font-size: 20px;
+            color: #FFF;
+            font-weight: bold;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 12px;
+            color: var(--gold);
+            font-size: 22px;
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-8px); }
+            60% { transform: translateY(-4px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="reel-container">
+        <div class="garland garland-left"></div>
+        <div class="garland garland-right"></div>
+
+        <div class="reel-card active">
+            <div class="inner-board">
+                <img src="https://cdn-icons-png.flaticon.com/512/6192/6192059.png" style="width: 75px; margin-bottom: 5px;" alt="Kalash Icon">
+                <p class="god-shloka">॥ శ్రీ విఘ్నేశ్వరాయ నమః ॥</p>
+
+                <img src="https://cdn-icons-png.flaticon.com/512/1239/1239608.png" class="house-img" alt="New House Illustration">
+
+                <h1 class="main-title">గృహప్రవేశ మహోత్సవం</h1>
+
+                <p style="font-size: 15px; line-height: 1.6; color: #FFF;">
+                    మా నూతన గృహప్రవేశ వేడుకకు మీ కుటుంబ సమేతంగా విచ్చేసి మమ్మల్ని ఆశీర్వదించగలరు.
+                </p>
+            </div>
+            <div class="scroll-down"><i class="fa-solid fa-angle-down"></i></div>
+        </div>
+
+        <div class="reel-card">
+            <div class="inner-board">
+                <img src="https://cdn-icons-png.flaticon.com/512/3048/3048381.png" style="width: 70px; margin-bottom: 10px;" alt="Namaste Hands">
+
+                <p style="color: var(--gold); font-size: 18px; font-weight: bold;">🏠 ఆహ్వానించేవారు:</p>
+                <div class="host-names">మగ్గిడి ప్రసాద్ — జయలక్ష్మి</div>
+
+                <div class="special-box">
+                    <p style="color: var(--gold); font-size: 16px; font-weight: bold; margin-bottom: 5px;">✨ ప్రత్యేక ఆహ్వానం ✨</p>
+                    <div class="children-names">
+                        అభినవ్ <small style="font-size: 13px; color: #ddd;">(కుమారుడు)</small><br>
+                        &<br>
+                        శ్రీజ <small style="font-size: 13px; color: #ddd;">(కుమార్తె)</small>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-down"><i class="fa-solid fa-angle-down"></i></div>
+        </div>
+
+        <div class="reel-card">
+            <div class="inner-board">
+                <img src="https://cdn-icons-png.flaticon.com/512/3652/3652191.png" style="width: 70px; margin-bottom: 10px;" alt="Calendar Icon">
+                <h2 style="color: var(--gold); font-family: 'Suranna', serif; font-size: 26px; margin-bottom: 10px;">📅 ముహూర్తం వివరాలు</h2>
+
+                <div class="time-badge">
+                    <h3>🗓️ తేదీ</h3>
+                    <p id="event-date">రేపు (Tomorrow)</p>
+                </div>
+
+                <div class="time-badge" style="border-color: #FFA500;">
+                    <h3>⏰ సుముహూర్తం</h3>
+                    <p>ఉదయం 05:00 గంటలకు</p>
+                </div>
+
+                <div class="time-badge">
+                    <h3>🍲 విందు</h3>
+                    <p>మధ్యాహ్నం 12:30 గంటల నుండి</p>
+                </div>
+            </div>
+            <div class="scroll-down"><i class="fa-solid fa-angle-down"></i></div>
+        </div>
+
+        <div class="reel-card">
+            <div class="inner-board" style="border-radius: 20px;">
+                <img src="https://cdn-icons-png.flaticon.com/512/619/619032.png" style="width: 90px; margin-bottom: 10px;" alt="Home Graphic">
+
+                <h2 style="color: var(--gold); font-family: 'Suranna', serif; font-size: 28px;">📍 వేదిక (Venue)</h2>
+
+                <div style="background: rgba(0,0,0,0.3); padding: 18px; border-radius: 12px; margin-top: 10px; border: 1px solid var(--gold);">
+                    <p style="font-size: 20px; line-height: 1.8; font-weight: bold; color: #FFF;">
+                        నూతన గృహం,<br>
+                        <span style="color: var(--gold);">సాయిరామ్ కాలనీ,</span><br>
+                        విశాల్ మార్ట్ దగ్గర, మెట్‌పల్లి.
+                    </p>
+                </div>
+
+                <p style="margin-top: 25px; font-weight: bold; color: var(--gold); font-size: 18px;">
+                    🙏 మీ రాకయే మాకు సంతోషం! 🙏
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Dynamic Tomorrow's Date
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('event-date').innerText = tomorrow.toLocaleDateString('te-IN', options);
+
+        // Reel Scroll Observer Animation
+        const cards = document.querySelectorAll('.reel-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.3 });
+
+        cards.forEach(card => observer.observe(card));
+
+        // Falling Petals Animation
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.innerHTML = '🌸';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 3 + 2 + 's';
+            petal.style.fontSize = Math.random() * 10 + 15 + 'px';
+            document.body.appendChild(petal);
+            setTimeout(() => { petal.remove(); }, 5000);
+        }
+        setInterval(createPetal, 300);
+    </script>
+</body>
+</html>
